@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    width: 90%;
+    max-width: 430px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #e91e63;
+  }
+
+  #letter {
+    color: #444;
+    min-height: 130px;
+    white-space: pre-line;
+  }
+
+  .question {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #e91e63;
+    font-size: 17px;
+  }
+
+  .buttons {
+    margin-top: 15px;
+  }
+
+  button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  .yes {
+    background: #e91e63;
+    color: white;
+  }
+
+  .no {
+    background: #ddd;
+  }
+
+  #response {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #e91e63;
+    font-size: 18px;
+  }
+
+  .from {
+    display: block;
+    margin-top: 25px;
+    font-weight: bold;
+    color: #555;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" autoplay loop>
+  <source src="tunapendana.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Dear Lauretta 👑💖</h1>
+
+  <p id="letter"></p>
+
+  <div class="question">
+    Will you make me the happiest man by accepting to be my wife? ❤️💍
+  </div>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesAnswer()">YES 💖</button>
+    <button class="no" onclick="noAnswer()">Not Yet 😅</button>
+  </div>
+
+  <div id="response"></div>
+
+  <span class="from">Forever yours, Keith ❤️</span>
+</div>
+
+<script>
+  const text = `Every day with you feels like a blessing.
+Your smile is my peace,
+your love is my home.
+
+We laugh, we grow, we dream —
+and I want every tomorrow
+to have your hand in mine.`;
+
+  let i = 0;
+  const speed = 35;
+
+  function typeLetter() {
+    if (i < text.length) {
+      document.getElementById("letter").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeLetter, speed);
+    }
+  }
+  typeLetter();
+
+  function yesAnswer() {
+    document.getElementById("response").innerHTML =
+      "She said YES!!! 💍👑❤️ I promise to love you forever, my queen.";
+  }
+
+  function noAnswer() {
+    document.getElementById("response").innerHTML =
+      "I’ll wait… because you’re worth forever ❤️";
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 18 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 600);
+</script>
+
+</body>
+</html>
